@@ -1,20 +1,21 @@
-# Kahoot Quiz Creator — ALL-IN-ONE (single-file edition)
+# Kahoot Quiz Creator — single-file edition (drop-in-chat)
 
-> **How to use this file (easy mode):**
+> **Easy mode — how to use this one file:**
 > Drag this whole file into a Claude chat (Claude desktop / Cowork with the Chrome browser
 > connection enabled) and say, for example:
-> *"Use these instructions to make a 20-question quiz about the solar system for 6th graders
-> and put it into my Kahoot."*
+> *"Use these instructions to make a 20-question quiz about the solar system for 6th graders,
+> then — after I approve it — put it into my Kahoot."*
 >
-> Everything the agent needs is inlined below — the workflow, the question-writing rules,
-> the exact Kahoot browser steps, and an example. No other files required.
+> Everything the agent needs is inlined below: the workflow, the question-writing rules, the
+> exact Kahoot browser steps, and an example. No other files required.
 >
-> Notes:
-> - Writing the questions works in any AI. The **automatic build inside Kahoot needs Claude
->   with browser tools** (desktop / Cowork + connected Chrome). In a plain web chat the agent
->   will only produce the quiz text.
-> - You sign in to Kahoot yourself — the agent never handles your password.
-> - For repeated use, install the packaged skill instead (the .zip), so it loads automatically.
+> **Good to know**
+> - Writing the questions works in any AI. The **automatic build inside Kahoot needs Claude with
+>   browser tools** (desktop / Cowork + connected Chrome). In a plain web chat the agent will only
+>   produce the quiz text — which you can then paste into Kahoot yourself.
+> - You sign in to Kahoot yourself; the agent never handles your password.
+> - For repeated use, install the packaged skill instead (the .zip) so it loads automatically:
+>   https://github.com/MOZARTINOS/claude-kahoot-skill/releases/latest/download/kahoot-quiz-creator.zip
 >
 > Source & updates: https://github.com/MOZARTINOS/claude-kahoot-skill
 > Independent project · not affiliated with Kahoot! or Anthropic.
@@ -23,39 +24,50 @@
 
 # 1. Workflow (the skill)
 
+---
+name: kahoot-quiz-creator
+description: Design high-quality Kahoot quizzes and, when the user explicitly asks for it, enter them into the Kahoot web editor with browser automation. Use when the user asks to create Kahoot content, classroom or training trivia, an interactive multiple-choice quiz, or to put existing questions into Kahoot. Default to producing a reviewable quiz document; only modify the user's Kahoot account after explicit confirmation.
+---
+
 # Kahoot Quiz Creator
 
-This skill helps you create a Kahoot quiz end to end: first design strong question content, then type that content directly into the Kahoot web editor using browser automation.
+Create a Kahoot quiz in two independently useful phases: first design and review the content, then optionally enter it into the Kahoot web editor.
 
-Work in two distinct phases. Don't blur them — getting the content right before touching the browser is what makes the automation go smoothly.
+Do not assume that a request for quiz content authorizes browser automation. Phase 1 is the default deliverable. Run Phase 2 only when the user explicitly requests import into Kahoot and confirms the final content.
 
 ## Phase 1 — Design the content (do this first, away from the browser)
 
 The browser editor is slow to fill, so every question should be final before you start typing it in. Rushing into the editor with half-formed questions means painful re-editing.
 
-1. **Clarify scope.** Before writing, confirm the essentials with the user: topic, audience age/level, number of questions, language, tone (serious vs. playful), and whether they want tie-breaker questions. Underspecified quizzes waste effort — a "quiz about animals" for 7-year-olds is a very different artifact than one for a university class.
-2. **Write the questions.** Follow `references/content-design.md` for the question mix, difficulty balance, the 4-option format, correct-answer marking, and read-aloud explanations. Localize references to the audience (e.g., use songs/traditions the players actually know).
-3. **Save a companion document.** Kahoot has **no field for explanations**, so write the full quiz — questions, options, marked answers, and a one-line explanation per question — to a Markdown file the user keeps. The teacher/host reads the explanations aloud; they live in the doc, not in Kahoot. Put any tie-breaker questions here too.
+1. **Clarify scope.** Confirm or reasonably infer the topic, audience age/level, number of questions, language, tone, and whether tie-breakers are wanted. Ask only for details that materially affect the result.
+2. **Write the questions.** Follow the Content design rules (section 2) for the question mix, difficulty balance, the 4-option format, correct-answer marking, and read-aloud explanations. Localize references to the audience (e.g., use songs/traditions the players actually know).
+3. **Verify factual claims.** Check dates, statistics, quotations, current events, and other unstable facts against reliable sources. Flag ambiguity instead of inventing certainty. For educational quizzes, prefer primary or authoritative sources and record source links in a short notes section when verification matters.
+4. **Save a companion document.** Write the full quiz — questions, options, marked answers, and a one-line explanation per question — to a Markdown file the user keeps. Kahoot's standard quiz editor has no dedicated explanation field, so the host can read these aloud. Put any tie-breaker questions and verification notes here too. Use the example (section 4) as the format reference when useful.
+5. **Request review.** Present the completed document and ask the user to confirm it before opening or changing Kahoot. If the user only requested content, stop here.
 
-Only once the content is locked do you move to Phase 2.
+Only move to Phase 2 after the user has explicitly requested account changes and approved the quiz content.
 
 ## Phase 2 — Enter it into Kahoot (browser automation)
 
-Read `references/browser-automation.md` before you start — it documents the exact editor mechanics (element labels, the per-question loop, pitfalls) that make this reliable. Key points up front:
+Read the browser-automation playbook (section 3) before starting. It documents a robust interaction strategy and known failure modes. Browser tool names and Kahoot labels can change, so inspect the available tools and live page rather than assuming the examples are exact.
 
 - **The user must log in themselves.** Never enter the user's password or authenticate for them. Navigate to the Kahoot creator, and if a login screen appears, ask the user to sign in (Google/Microsoft/Apple/email) in that browser window, then continue once they confirm.
+- **Require explicit authorization.** Before creating or editing anything, confirm which Kahoot account/workspace and quiz should be changed. Do not overwrite an existing quiz unless the user explicitly asks.
 - **Drive the editor by element role/label, not pixel coordinates.** Fill the question title and answer fields by clicking their element references and typing; mark the correct answer using the "mark answer N as correct" switch found by its accessibility label. Coordinates drift as the page scrolls and will silently put text in the wrong place.
-- **Verify with `read_page`/`find`, not screenshots.** The Kahoot editor's renderer frequently makes `screenshot` time out. The accessibility tree is the reliable source of truth, and Kahoot won't let you save unless every question has a correct answer marked — so a successful save is itself a strong correctness check.
-- **Respect character limits:** question text ≈ 120 characters, each answer ≈ 75 characters. Trim before typing.
+- **Verify semantically.** Prefer accessibility-tree or DOM inspection over screenshots when the browser tools support it. After entry, verify the question count, text, answer choices, correct-answer state, and title. A successful save alone is not proof that every field is correct.
+- **Respect current limits.** Standard Quiz questions currently allow up to 120 characters and answers up to 75 characters. Re-check the live editor if it rejects content or if another question/import type is used.
 - **Don't publish or share without explicit permission.** Saving to the user's private library is fine; clicking "Share"/publish, or anything public, requires the user's go-ahead.
+- **Stop safely on incompatibility.** If the required browser tools are unavailable or the editor no longer matches this workflow, preserve the companion document and explain what remains instead of improvising risky account actions.
 
 ## Definition of done
 
-The quiz is saved in the user's Kahoot library with every question entered and a correct answer marked on each, the companion explanation document is delivered to the user, and you've offered (not performed) next steps like previewing or changing the cover image.
+For content-only requests, the reviewed companion document is delivered with answers, explanations, and any verification notes.
+
+For import requests, the document is delivered and the quiz is saved in the explicitly selected Kahoot account with its title, question count, answer choices, and correct-answer selections verified. Publishing, sharing, assigning, or starting a live game remains unperformed unless separately authorized.
 
 ---
 
-# 2. Content design rules (inlined from references/content-design.md)
+# 2. Content design rules
 
 # Content design for a Kahoot quiz
 
@@ -72,7 +84,7 @@ Correct answer: [A/B/C/D]
 Explanation: [one short sentence the host reads aloud]
 ```
 
-Kahoot questions are multiple-choice with **exactly four options** and **one** correct answer (Kahoot also supports True/False, but default to 4-option Quiz unless asked). The explanation never goes into Kahoot — it lives only in the companion document for the host to read after the timer ends.
+Use a 4-option Quiz with one correct answer as this skill's portable default. Kahoot can support fewer or more options and multiple correct answers depending on the question type and subscription, but only use those variants when the user requests them and the live editor supports them. The explanation lives in the companion document for the host to read after the timer ends.
 
 ## The question mix
 
@@ -97,21 +109,29 @@ State the categories you're targeting up front and make sure each is represented
 
 The three wrong options ("distractors") decide how good a question is. Make them plausible-but-wrong for serious questions, and amusing-but-clearly-wrong for the funny ones. Avoid two options that could both be argued correct. Vary which letter is correct across the quiz so there's no guessable pattern.
 
+## Fact checking and ambiguity
+
+- Verify unstable facts such as current officeholders, records, prices, rankings, populations, and recent events at the time the quiz is created.
+- Prefer primary or authoritative sources. For disputed topics, either avoid the question or state the intended convention precisely.
+- Check that the explanation supports the marked answer and does not introduce a conflicting claim.
+- Add a short `Sources / verification notes` section to the companion document when the quiz relies on current or specialized facts.
+- Never fabricate a citation. If reliable verification is unavailable, flag the question for review or replace it.
+
 ## Tie-breakers
 
 Offer 5 bonus tie-breaker questions for when teams finish level. These work best as numeric-estimate or single-fact questions ("How many keys on a piano?") where "closest" or "first correct" decides it. Keep them in the companion document; they're usually asked verbally rather than added as Kahoot slides.
 
 ## The companion document
 
-Always deliver a Markdown file containing the full quiz in the format above, plus the tie-breakers. This is what the host actually uses to run the game and read explanations aloud, since Kahoot
+Always deliver a Markdown file containing the full quiz in the format above, plus any requested tie-breakers and verification notes. This is what the host uses to review the quiz and read explanations aloud.
 
 ---
 
-# 3. Kahoot browser-automation playbook (inlined from references/browser-automation.md)
+# 3. Kahoot browser-automation playbook
 
 # Filling Kahoot via browser automation
 
-This documents the exact mechanics of the Kahoot creator (`create.kahoot.it`) using the Claude-in-Chrome browser tools. It was derived from a real, successful 25-question build. Following it avoids the traps that waste time.
+This documents a browser-automation strategy for the Kahoot creator (`create.kahoot.it`). It was last reviewed on 2026-06-11. Kahoot and browser-tool interfaces change frequently: treat labels and tool names below as examples, inspect the live page, and stop safely if the required capabilities are unavailable.
 
 ## Table of contents
 
@@ -124,7 +144,7 @@ This documents the exact mechanics of the Kahoot creator (`create.kahoot.it`) us
 
 ## 1. Tools and golden rules
 
-You'll use: `navigate`, `read_page` (accessibility tree, `filter: interactive`), `find` (natural-language element search), `computer` (click/type, supports clicking by element `ref`), and `browser_batch` (run several actions in one round trip).
+Use the available browser tools for navigation, semantic page inspection, element lookup, clicking, typing, and optional batching. In Claude-in-Chrome these may appear as tools such as `navigate`, `read_page`, `find`, `computer`, and `browser_batch`; other compatible environments may use different names.
 
 Three rules that matter more than anything else:
 
@@ -135,25 +155,26 @@ Three rules that matter more than anything else:
 ## 2. Setup
 
 1. `navigate` to `https://create.kahoot.it/creator`.
-2. `read_page` / `get_page_text`. If you see a login page, **stop and ask the user to log in** in that browser window. Never enter credentials or authenticate on their behalf. Resume when they confirm.
+2. Inspect the page. If you see a login page, **stop and ask the user to log in** in that browser window. Never enter credentials, one-time codes, recovery codes, or authenticate on their behalf. Resume when they confirm.
 3. If a **cookie-consent banner** appears, choose the most privacy-preserving option — `find` and click "Reject all" (decline non-essential cookies) before doing anything else.
-4. A "Create a new kahoot" dialog appears with template choices. Click the **blank** option ("Blank" / in other locales "Blankt ark") to get an empty Quiz slide.
-5. **Confirm the editor is ready before typing.** The template dialog takes a moment to fully close, and the accessibility tree can briefly still show it. If you start typing into the first slide while the dialog is still resolving, that content can be silently discarded. After filling the first question, verify it persisted (a quick screenshot, or re-read the title field and check it now contains your text) before adding the second question. This one check saves you from re-entering everything.
+4. Confirm with the user that this is the intended account/workspace. Create a new kahoot; do not open or overwrite an existing quiz unless explicitly requested.
+5. If a "Create a new kahoot" dialog appears, choose the **blank** option ("Blank" / in other locales "Blankt ark") to get an empty Quiz slide.
+6. **Confirm the editor is ready before typing.** The template dialog can take a moment to fully close. After filling the first question, re-read the title and answer fields to verify that the content persisted before adding the second question.
 
 Note: the Kahoot UI renders in the account's language. Labels below are given in English with the Norwegian equivalent in parentheses, because `find`/`read_page` match on these accessibility labels. Prefer matching by **role** (textbox, switch, button) plus a language-agnostic description in your `find` query.
 
 ## 3. The per-question loop
 
-The first blank slide already exists. For every subsequent question you repeat this loop. Element `ref`s are reassigned on each new slide, so re-read them each time — but the **sidebar "Add" button keeps a stable ref across the whole session**, which you can reuse.
+The first blank slide commonly already exists. Inspect the live editor before assuming this. Element references can be reassigned after any render, so re-read them as needed; do not rely on a reference remaining stable across the whole session.
 
 Per question:
 
-1. **Add a slide.** `browser_batch`: click the sidebar Add button (label "Add"/"Legg til"; stable ref, e.g. `ref_10`) → `find` "Quiz question type option in the add-question dialog".
+1. **Add a slide.** Click the sidebar Add button (label such as "Add"/"Legg til"), then locate the Quiz question type in the dialog.
 2. **Pick Quiz type.** `browser_batch`: click the Quiz option ref from step 1 → `read_page` (`filter: interactive`) to grab the new slide's field refs.
 3. **Fill the slide.** `browser_batch` chaining: click title ref → type question; then for each answer: click answer ref → type option. Field labels: title = "Question title…" ("Spørsmålstittel…"), answers = "Add answer 1..4" ("Legg til svar 1..4"). End the same batch with `find` "answer correct toggle switches" to get the switch refs.
 4. **Mark correct** (see section 4): click the switch ref for the correct slot.
 
-This is ~4–5 tool calls per question. Keep going until all questions are in.
+Keep going until all approved questions are in. Re-check progress periodically so a stale element or failed batch does not corrupt many slides.
 
 ### Why each piece is shaped this way
 - Steps are split into batches because a batch stops on first error, and a `ref` found in one batch may go stale before the next batch runs — so do the click that *consumes* a freshly-found ref early in the next batch.
@@ -168,7 +189,7 @@ Marking by switch ref is reliable; marking by clicking the colored circle by coo
 ## 5. Title, save, finish
 
 1. Click the kahoot-title button at the top ("Enter kahoot title…"). A settings dialog opens with a title textbox and a description textbox. Fill both, then click "Done" ("Ferdig").
-2. Click **Save** ("Lagre"). Kahoot validates that **every question has a correct answer marked** — if it lets you save, that's strong evidence all your marks are in place. A "Your kahoot is ready" ("Kahooten er nå klar") dialog confirms success.
+2. Before saving, verify the title, total question count, each question's answer text, and the selected correct answer. Then click **Save** ("Lagre"). A "Your kahoot is ready" ("Kahooten er nå klar") dialog confirms that Kahoot accepted the quiz, but it does not replace content verification.
 3. Click "Done" ("Ferdig") to land in the library. The kahoot is now in the user's private library.
 
 Do **not** click "Share"/publish or anything that makes content public without explicit user permission.
@@ -176,11 +197,17 @@ Do **not** click "Share"/publish or anything that makes content public without e
 ## 6. Known pitfalls
 
 - **Screenshots time out.** Expected. Don't retry endlessly — switch to `read_page`/`find`. An occasional screenshot may succeed after a `wait`; use it for a final visual check if you want one, but don't depend on it.
-- **The title field sometimes isn't in `read_page`'s interact
+- **The title field sometimes isn't in `read_page`'s interactive list.** When that happens, `find` "question title input field at top" to get its ref.
+- **Stray media image from a misclick.** If a coordinate click accidentally adds a media image, remove it via the "Remove media" ("Fjern mediet") button, then refill the slide by refs. This is exactly the failure that operating-by-ref prevents.
+- **A freshly found `ref` is "not found" on use.** The dialog re-rendered; just `find` the element again and click the new ref.
+- **Character limits.** Question ≈120, answers ≈75. If text is rejected or truncated, shorten it.
+- **First slide lost.** If the very first question comes back empty after you typed it, the blank-template dialog was still resolving when you typed. Just re-fill that slide — and going forward, verify the first question persisted before continuing (see Setup step 6).
+- **Plan-dependent features.** Question-type availability varies by account type, workspace, region, and subscription. Use the portable 4-option Quiz default and inspect the live editor rather than assuming a fixed free-tier feature set.
+- **Tool or UI mismatch.** If semantic inspection, stable element targeting, or required controls are unavailable, stop. Deliver the companion document and report the exact remaining manual steps instead of using blind coordinate automation.
 
 ---
 
-# 4. Example quiz (inlined from assets/example-quiz.md)
+# 4. Example quiz (format reference)
 
 # Example quiz — format reference
 
@@ -218,3 +245,8 @@ Explanation: The narwhal is a real Arctic whale with a long spiral tusk; the oth
 3. What is the boiling point of water at sea level, in °C? — 100
 4. How many colours are in a rainbow? — 7
 5. What is the largest ocean on Earth? — The Pacific
+
+## Sources / verification notes
+
+- Add authoritative links here for current, specialized, or potentially disputed facts.
+- Stable elementary facts in this example were checked for internal consistency.
