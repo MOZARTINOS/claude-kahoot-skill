@@ -18,6 +18,7 @@ SKILL.md                          Skill entry point + authorization rules (the c
 references/content-design.md      Quiz quality and fact-checking guidance
 references/browser-automation.md  Kahoot interaction strategy and safeguards
 references/example-quiz.md        Companion-document format example
+references/research-basis.md      Evidence base (citations) behind the design rules
 scripts/validate_skill.py         Structure/frontmatter validation (no deps)
 scripts/package_skill.py          Reproducible release ZIP builder → dist/
 docs/images/                      README artwork (hero .webp)
@@ -43,8 +44,10 @@ These are the reason the skill exists. Changes to `SKILL.md` must preserve them:
 - `name` must be `kahoot-quiz-creator` (lowercase/digits/hyphens, ≤64 chars).
 - File references inside `SKILL.md` must point to existing `references/...` paths — the
   validator greps `` `references/x.md` `` / `` `assets/x.md` `` and fails on missing files.
-- The four files in `REQUIRED_FILES` (see `validate_skill.py`) are what actually ship in the
-  ZIP. README/CI/community files are repo-only and are NOT packaged.
+- The files in `REQUIRED_FILES` (see `validate_skill.py`) are what actually ship in the
+  ZIP — keep `REQUIRED_FILES` and `package_skill.py`'s `PACKAGE_FILES` in sync. README/CI/community
+  files are repo-only and are NOT packaged. The root `kahoot-quiz-creator-single-file.md` is a
+  drop-in-chat convenience copy and is deliberately excluded from the ZIP.
 
 ## Local workflow
 

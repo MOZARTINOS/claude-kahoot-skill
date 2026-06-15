@@ -16,6 +16,7 @@ REQUIRED_FILES = (
     "references/content-design.md",
     "references/browser-automation.md",
     "references/example-quiz.md",
+    "references/research-basis.md",
 )
 
 

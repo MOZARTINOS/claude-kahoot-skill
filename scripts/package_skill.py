@@ -18,6 +18,7 @@ PACKAGE_FILES = (
     Path("references/content-design.md"),
     Path("references/browser-automation.md"),
     Path("references/example-quiz.md"),
+    Path("references/research-basis.md"),
 )
 
 

@@ -76,6 +76,7 @@ SKILL.md                         Skill entry point and authorization rules
 references/content-design.md     Quiz quality and fact-checking guidance
 references/browser-automation.md Kahoot interaction strategy and safeguards
 references/example-quiz.md       Companion-document format example
+references/research-basis.md     Evidence base (citations) behind the design rules
 scripts/validate_skill.py        Repository validation
 scripts/package_skill.py         Reproducible release ZIP builder
 ```
@@ -90,6 +91,28 @@ python scripts/package_skill.py
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution requirements and [SECURITY.md](SECURITY.md) for private vulnerability reporting.
+
+## Research basis
+
+The content-design rules are grounded in assessment science and learning research, not just
+convention. Key evidence (full citations in
+[references/research-basis.md](references/research-basis.md)):
+
+- **Option quality beats quantity.** Three good options are psychometrically optimal across ~80
+  years of research (Rodriguez 2005); most items only have one or two functioning distractors
+  (Haladyna & Downing 1993; Tarrant 2009). Kahoot's four tiles are fine — but only when the fourth
+  option is genuinely plausible.
+- **Feedback drives durable learning.** The testing effect is robust (Roediger & Karpicke 2006;
+  Rowland 2014), and explanatory feedback both amplifies retention and prevents learners reproducing
+  the wrong option they picked (Butler & Roediger 2008). Hence the read-aloud explanation per
+  question.
+- **The game gains are real but heterogeneous.** Gamification shows a medium effect on academic
+  performance (g ≈ 0.50; Bai, Hew & Huang 2020) and live competition a ~7-point exam gain
+  (Jurado-Castro 2023) — with high study heterogeneity and likely novelty-effect inflation. Speed
+  scoring can reduce reflection (Wang & Tahir 2020), so Accuracy Mode is recommended for learning.
+
+Findings were gathered via a multi-source deep-research pass and adversarially verified. Last
+reviewed June 15, 2026.
 
 ## Limitations
 

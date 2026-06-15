@@ -7,7 +7,8 @@
 > then — after I approve it — put it into my Kahoot."*
 >
 > Everything the agent needs is inlined below: the workflow, the question-writing rules, the
-> exact Kahoot browser steps, and an example. No other files required.
+> exact Kahoot browser steps, an example, and the research the rules are based on. No other files
+> required.
 >
 > **Good to know**
 > - Writing the questions works in any AI. The **automatic build inside Kahoot needs Claude with
@@ -40,7 +41,7 @@ Do not assume that a request for quiz content authorizes browser automation. Pha
 The browser editor is slow to fill, so every question should be final before you start typing it in. Rushing into the editor with half-formed questions means painful re-editing.
 
 1. **Clarify scope.** Confirm or reasonably infer the topic, audience age/level, number of questions, language, tone, and whether tie-breakers are wanted. Ask only for details that materially affect the result.
-2. **Write the questions.** Follow the Content design rules (section 2) for the question mix, difficulty balance, the 4-option format, correct-answer marking, and read-aloud explanations. Localize references to the audience (e.g., use songs/traditions the players actually know).
+2. **Write the questions.** Follow the Content design rules (section 2) for the question mix, difficulty balance, option format, correct-answer marking, and read-aloud explanations; the Research basis (section 5) records the evidence behind those rules. Two principles carry most of the weight: write plausible, homogeneous distractors (option quality beats quantity — don't pad to four with a dud), and give every question a one-line explanation, because feedback is what turns the quiz into durable learning. Localize references to the audience (e.g., use songs/traditions the players actually know).
 3. **Verify factual claims.** Check dates, statistics, quotations, current events, and other unstable facts against reliable sources. Flag ambiguity instead of inventing certainty. For educational quizzes, prefer primary or authoritative sources and record source links in a short notes section when verification matters.
 4. **Save a companion document.** Write the full quiz — questions, options, marked answers, and a one-line explanation per question — to a Markdown file the user keeps. Kahoot's standard quiz editor has no dedicated explanation field, so the host can read these aloud. Put any tie-breaker questions and verification notes here too. Use the example (section 4) as the format reference when useful.
 5. **Request review.** Present the completed document and ask the user to confirm it before opening or changing Kahoot. If the user only requested content, stop here.
@@ -65,6 +66,8 @@ For content-only requests, the reviewed companion document is delivered with ans
 
 For import requests, the document is delivered and the quiz is saved in the explicitly selected Kahoot account with its title, question count, answer choices, and correct-answer selections verified. Publishing, sharing, assigning, or starting a live game remains unperformed unless separately authorized.
 
+For learning- or assessment-focused use, also point the host to game settings that improve outcomes and inclusion — notably **Accuracy Mode** (points for accuracy, not speed) and accommodations like Read Aloud, high-contrast, and extended time. These are chosen at play time, not in the editor, so surface them as recommendations rather than setting them yourself.
+
 ---
 
 # 2. Content design rules
@@ -72,6 +75,8 @@ For import requests, the document is delivered and the quiz is saved in the expl
 # Content design for a Kahoot quiz
 
 Good Kahoot content is the part that makes the game fun. The editor only stores text — the craft is in the questions. Use these principles, adapting freely to the audience.
+
+The rules below are evidence-based; the Research basis (section 5) records the studies (and their limits) behind each one. The two findings that matter most: **option quality beats option quantity**, and **feedback is what turns a quiz into durable learning**.
 
 ## Format for every question
 
@@ -84,7 +89,9 @@ Correct answer: [A/B/C/D]
 Explanation: [one short sentence the host reads aloud]
 ```
 
-Use a 4-option Quiz with one correct answer as this skill's portable default. Kahoot can support fewer or more options and multiple correct answers depending on the question type and subscription, but only use those variants when the user requests them and the live editor supports them. The explanation lives in the companion document for the host to read after the timer ends.
+Use a 4-option Quiz with one correct answer as this skill's portable default — it matches Kahoot's four-tile UI. But **option quality beats quantity**: ~80 years of testing research finds three good options (the answer plus two plausible distractors) work as well as four, and in practice most items only ever have one or two distractors anyone actually picks. So fill four tiles only when the fourth option is genuinely plausible; otherwise use three, or a True/False, rather than padding with a throwaway. Kahoot also supports more options, multiple correct answers, and other question types depending on subscription — use those only when the user asks and the live editor supports them.
+
+The explanation lives in the companion document for the host to read after the timer ends. This is not decoration: feedback after each question is the single biggest lever on whether the quiz produces lasting learning (it amplifies the testing effect and stops players from remembering the wrong option they picked).
 
 ## The question mix
 
@@ -104,10 +111,28 @@ State the categories you're targeting up front and make sure each is represented
 - Keep difficulty in an **easy-to-moderate** band for mixed/young audiences; avoid niche expert trivia unless the user asks. A spread of mostly-easy with a few moderate questions keeps everyone engaged.
 - **Age-appropriateness:** for children/teens, keep language, examples, and humor friendly and clean. If the group spans several age bands (e.g., a school with younger and older kids), bias toward the younger end so everyone can play.
 - **Localize.** Swap generic references for ones the players actually know — local holidays, regional names, school or workplace traditions, things specific to the group. A question anchored in something the audience has actually experienced lands far better than a generic one.
+- **Keep reading load low.** Time-pressure and hard-to-read questions are the top student complaints about Kahoot. Short stems (well under the 120-char limit) let everyone read and answer in the time window; give reading-heavy items more time.
+
+## Accessibility, pacing, and the speed trade-off
+
+Kahoot's speed-based scoring is fun but has a documented cost: it can push players toward speed over accuracy and provoke guessing. For learning- or assessment-focused quizzes, recommend the host tune for inclusion:
+
+- **Accuracy Mode** — everyone gets equal time and points reward accuracy, not speed. The best default when the goal is learning rather than a game-show race.
+- **Don't rely on colour alone.** Kahoot pairs each answer with a shape as well as a colour, which helps colour-blind and low-vision players — keep answers distinguishable by content, not colour.
+- **Read Aloud, high-contrast mode, and extended/adjustable time** are built-in accommodations worth offering for mixed-ability groups.
+
+These are host-side game settings (chosen when the kahoot is played), not editor fields — surface them as recommendations in the companion document rather than trying to set them during import.
 
 ## Wrong-answer (distractor) craft
 
-The three wrong options ("distractors") decide how good a question is. Make them plausible-but-wrong for serious questions, and amusing-but-clearly-wrong for the funny ones. Avoid two options that could both be argued correct. Vary which letter is correct across the quiz so there's no guessable pattern.
+The wrong options ("distractors") decide how good a question is — competitive, plausible distractors are exactly what make multiple-choice teach rather than just test recognition. Rules:
+
+- **Make every distractor plausible and homogeneous with the correct answer.** Same category, same grain, same length-ish. An implausible filler lets players reach the answer by elimination instead of knowledge, and effectively wastes the tile.
+- **Don't pad to hit a count.** Three strong options beat four with a dud. (For the funny/guessable questions, the playful options are deliberately clearly-wrong — that's a different goal, energy not assessment.)
+- **Avoid negative stems** ("Which is NOT…"). Players miss the negation under the timer; prefer positive phrasing, and only go negative when truly necessary.
+- **Avoid "all/none of the above", double-barrelled, and complex/compound formats** — they reward test-taking tricks, not knowledge.
+- **No two options that could both be argued correct.**
+- **Vary which position is correct** across the quiz so there's no guessable pattern.
 
 ## Fact checking and ambiguity
 
@@ -124,6 +149,8 @@ Offer 5 bonus tie-breaker questions for when teams finish level. These work best
 ## The companion document
 
 Always deliver a Markdown file containing the full quiz in the format above, plus any requested tie-breakers and verification notes. This is what the host uses to review the quiz and read explanations aloud.
+
+Treat the quiz as **retrieval practice**, not a one-off game: reading each explanation aloud right after the question is the feedback that makes the testing effect stick, and re-running or spacing the quiz over time builds durable retention far better than a single play. Note that for the strongest learning gain a brief review/explanation pass after the game can matter as much as the in-game reveal.
 
 ---
 
@@ -250,3 +277,102 @@ Explanation: The narwhal is a real Arctic whale with a long spiral tusk; the oth
 
 - Add authoritative links here for current, specialized, or potentially disputed facts.
 - Stable elementary facts in this example were checked for internal consistency.
+
+---
+
+# 5. Research basis (why the rules are what they are)
+
+Evidence behind the content-design rules above, gathered via a multi-source deep-research pass and
+adversarially verified (each load-bearing claim survived a 3-vote refutation check). Evidence
+strength is graded **meta-analysis > RCT/controlled experiment > observational/systematic review >
+guideline > expert review > vendor blog**. Where evidence is weak, mixed, or contradicts popular
+advice, that is stated. Last reviewed 2026-06-15. Throughout, "improves measured learning" is kept
+separate from "improves engagement/enjoyment" — both are real, but the engagement evidence is
+larger and the learning evidence is more heterogeneous.
+
+## Key findings
+
+- **Three good options are the psychometric optimum.** Across ~80 years of research the answer plus
+  two plausible distractors performs as well as four or five on difficulty, discrimination,
+  reliability, and validity — and lets you ask more items per unit time, which matters more under a
+  game timer. The benefit comes from dropping a *weak* distractor, not from fewer options per se;
+  Kahoot's four-tile Quiz stays fine when the fourth option is genuinely plausible. *Rodriguez 2005
+  (meta-analysis); Haladyna/Downing/Rodriguez 2002; Vegada et al. 2016 (RCT); Butler 2018.*
+- **Most items only ever have one or two functioning distractors.** The modal number of working
+  distractors is one; ~70% of four-option items have only one or two anyone picks. More functioning
+  distractors discriminate better (and are associated with higher difficulty). *Haladyna & Downing
+  1993; Tarrant, Ware & Mohammed 2009 (observational).*
+- **Distractors must be plausible and homogeneous; never pad to a count.** Implausible options let
+  players win by elimination. Authoritative guidance allows three to seven distractors — pick the
+  number the content supports. *NBME Item-Writing Guide (guideline).*
+- **Prefer positive phrasing; avoid NOT/EXCEPT.** Players miss negations under time pressure; use a
+  negative stem only when necessary. (One untimed study found no measurable harm — so "prefer
+  positive, especially in timed games," not an absolute ban.) *NBME guide.*
+- **The testing effect is the reason to quiz at all.** Retrieval builds durable memory, not just
+  measures it — one study session plus three tests beat four study sessions by ~21 points at one
+  week. Magnitude without feedback is medium and depends on retrieval success (>50%, stronger >75%).
+  *Roediger & Karpicke 2006; Karpicke 2017; Rowland 2014 (g≈0.50); Adesope et al. 2017 (g≈0.61).*
+- **Feedback is the critical safeguard.** Explanatory feedback amplifies retention (roughly doubling
+  it in some paradigms) and counteracts the *negative testing effect* (later reproducing the wrong
+  option you picked). Delayed feedback often beats immediate, so a post-game review pass helps — but
+  immediate still strongly beats none. *Butler & Roediger 2008; Butler 2018; Brame & Biel 2015.*
+- **Plausible distractors + feedback are what make MCQ teach.** Competitive distractors force the
+  learner to retrieve *why* each alternative is wrong, and can improve transfer better than cued
+  recall; with weak distractors MC collapses to recognition. "More options = worse learning" is not
+  unconditionally true. *Roediger & Marsh 2005; Brame & Biel 2015.*
+- **Short-answer is not reliably more durable than MCQ.** Format effect on retention is negligible
+  (d=0.07); what matters is retrieval success + feedback. This validates well-built MCQ quizzes.
+  *Smith & Karpicke 2014; Karpicke 2017; Rowland 2014.*
+- **The game gains are real but heterogeneous.** Gamification shows a medium effect on academic
+  performance (g=0.504; Bai, Hew & Huang 2020) and live competition ~7 exam points (Jurado-Castro
+  2023, Kahoot subgroup ~8.7) — but with very high heterogeneity (I²≈91–93%), overlapping subgroup
+  CIs (tool rankings are descriptive, not head-to-head), and likely novelty-effect inflation for
+  short interventions. *Both meta-analyses.*
+- **Kahoot's benefit is real but not uniform, with documented downsides.** A review of 93 studies
+  found positive effects on learning, dynamics, attitudes, and anxiety alongside null results;
+  speed-scoring reduces reflection and can cause guessing, and time-pressure/reading load are top
+  student complaints — so tune time and keep text short. (Systematic review; downsides are
+  qualitative reports.) *Wang & Tahir 2020.*
+
+## Kahoot settings & limits (official docs — verify on the live editor)
+
+Platform specifics, checked against Kahoot's documentation on 2026-06-15; Kahoot changes its UI and
+plan gating often.
+
+| Item | Value / behaviour | Note |
+| --- | --- | --- |
+| Question (title) character limit | ~120 characters | Standard Quiz |
+| Answer character limit | ~75 characters | Standard Quiz |
+| Default Quiz options | up to 4 answer tiles, ≥1 correct | colour + shape per tile |
+| True/False | 2 options | always available |
+| Other question types | type answer, slider, puzzle, poll, word cloud, open-ended, brainstorm, scale/NPS | availability varies by plan |
+| Per-question time limit | 5 s – 4 min; dynamic timing scales read time with length (~180 wpm, ~5 s minimum) | tune per item |
+| Scoring | points reward speed + correctness; streak bonuses | speed pressure trade-off |
+| Accuracy Mode | equal time for all, points for accuracy not speed | better for learning/inclusion |
+| Game modes | classic (1 device/player) vs team mode (shared device, discussion time) | team mode adds deliberation |
+
+## Contradictions & open questions
+
+- **Three vs. four options:** assessment science favours three; Kahoot's UI favours four — accept
+  four only when all options are genuinely plausible.
+- **Inference gap:** item-writing evidence comes from formal/clinical testing, not timed game
+  platforms; applying it to Kahoot is reasonable inference, not Kahoot-specific RCT.
+- **Immediate vs. delayed feedback:** literature often favours delayed; Kahoot is immediate — a
+  later review pass may improve durable learning.
+- **Novelty effect:** short-intervention gains are likely inflated; durable steady-state size
+  (especially K-12) is unquantified.
+- **Anxiety is mixed:** Kahoot reduces it for most but raises it for some competition-sensitive
+  learners; Accuracy Mode is the mitigation.
+
+## Sources
+
+- Rodriguez (2005), *Three Options Are Optimal for Multiple-Choice Items.* https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1745-3992.2005.00006.x
+- Bai, Hew & Huang (2020), *Does gamification improve student learning outcomes?* https://www.sciencedirect.com/science/article/abs/pii/S1747938X19302908
+- Jurado-Castro et al. (2023), real-time competition meta-analysis. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10280400/
+- Roediger & Karpicke (2006); Karpicke (2017). https://files.eric.ed.gov/fulltext/ED599273.pdf
+- Brame & Biel (2015), *Test-enhanced learning.* https://pmc.ncbi.nlm.nih.gov/articles/PMC4477741/
+- Butler (2018), *Multiple-choice testing in education.* https://www.sciencedirect.com/science/article/abs/pii/S2211368118301426
+- NBME, *Item-Writing Guide.* https://www.nbme.org/sites/default/files/2021-02/NBME_Item%20Writing%20Guide_R_6.pdf
+- Haladyna/Downing/Tarrant item-writing evidence. https://site.ufvjm.edu.br/fammuc/files/2016/05/item-writing-guidelines.pdf
+- Wang & Tahir (2020), *The effect of using Kahoot! for learning.* https://www.sciencedirect.com/science/article/pii/S0360131520300208
+- Kahoot! docs: question types, points, Accuracy mode, game modes, accessibility. https://support.kahoot.com/hc/en-us/articles/115002308428-Kahoot-question-types
