@@ -46,6 +46,19 @@ python scripts/package_skill.py
 
 Then upload `dist/kahoot-quiz-creator.zip` using the steps above. Do not upload GitHub's automatically generated source ZIP directly because its root folder has a different name.
 
+## Quick start (no install)
+
+Fastest way to try it — no setup:
+
+1. Download **[kahoot-quiz-creator-single-file.md](kahoot-quiz-creator-single-file.md)** (one file, everything inlined).
+2. Drag it into a Claude chat (Claude desktop / Cowork with the Chrome connection enabled).
+3. Ask, e.g.: *"Use these instructions to make a 20-question quiz about the solar system
+   for 6th graders, then — after I approve it — put it into my Kahoot."*
+
+Notes: writing the questions works in any AI; the automatic build inside Kahoot needs Claude
+with browser tools. You sign in to Kahoot yourself. For repeated use, install the packaged
+skill instead (see **Install** above).
+
 ## Usage
 
 Content only:
