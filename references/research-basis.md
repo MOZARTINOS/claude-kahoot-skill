@@ -216,11 +216,19 @@ general guidance rather than a controlled study:
 - Butler, A. C. (2018). *Multiple-choice testing in education: convergence of assessment and
   learning.* https://www.sciencedirect.com/science/article/abs/pii/S2211368118301426
 - Smith, M. A. & Karpicke, J. D. (2014) — format comparison (d = 0.07).
+- Roediger, H. L. & Marsh, E. J. (2005). *The positive and negative consequences of multiple-choice
+  testing.* Journal of Experimental Psychology: Learning, Memory, and Cognition, 31(5), 1155–1159.
+  (Cited via Karpicke 2017; basis for the negative-testing-effect and transfer findings.)
 
 **Item-writing guidelines / observational**
 - NBME. *Item-Writing Guide: Constructing Written Test Questions.* https://www.nbme.org/sites/default/files/2021-02/NBME_Item%20Writing%20Guide_R_6.pdf
 - Haladyna, Downing & Rodriguez (2002); Haladyna & Downing (1993); Tarrant, Ware & Mohammed (2009).
   https://site.ufvjm.edu.br/fammuc/files/2016/05/item-writing-guidelines.pdf
+- Vegada, B. et al. (2016). *Comparison between three-option, four-option and five-option
+  multiple-choice questions.* Randomized comparison; no significant difference in
+  reliability/validity/discrimination. (Corroborates Rodriguez 2005.)
+- Ludewig, U., Schwerter, J. & McElvany, N. (2023). Distractor-efficiency research corroborating the
+  plausible/homogeneous-distractor guidance.
 
 **Kahoot-specific (systematic review + official docs)**
 - Wang, A. I. & Tahir, R. (2020). *The effect of using Kahoot! for learning – A literature review.*

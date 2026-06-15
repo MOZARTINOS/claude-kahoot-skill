@@ -7,8 +7,8 @@
 > then — after I approve it — put it into my Kahoot."*
 >
 > Everything the agent needs is inlined below: the workflow, the question-writing rules, the
-> exact Kahoot browser steps, an example, and the research the rules are based on. No other files
-> required.
+> exact Kahoot browser steps, an example, and a condensed digest of the research the rules are based
+> on. No other files required (the full evidence base lives in the repo's `references/research-basis.md`).
 >
 > **Good to know**
 > - Writing the questions works in any AI. The **automatic build inside Kahoot needs Claude with
@@ -66,7 +66,7 @@ For content-only requests, the reviewed companion document is delivered with ans
 
 For import requests, the document is delivered and the quiz is saved in the explicitly selected Kahoot account with its title, question count, answer choices, and correct-answer selections verified. Publishing, sharing, assigning, or starting a live game remains unperformed unless separately authorized.
 
-For learning- or assessment-focused use, also point the host to game settings that improve outcomes and inclusion — notably **Accuracy Mode** (points for accuracy, not speed) and accommodations like Read Aloud, high-contrast, and extended time. These are chosen at play time, not in the editor, so surface them as recommendations rather than setting them yourself.
+For learning- or assessment-focused use, also point the host to game settings that support inclusion and remove the speed-pressure downside — notably **Accuracy Mode** (points for accuracy, not speed) and accommodations like Read Aloud, high-contrast, and extended time. These are chosen at play time, not in the editor, so surface them as recommendations rather than setting them yourself.
 
 ---
 
@@ -117,7 +117,7 @@ State the categories you're targeting up front and make sure each is represented
 
 Kahoot's speed-based scoring is fun but has a documented cost: it can push players toward speed over accuracy and provoke guessing. For learning- or assessment-focused quizzes, recommend the host tune for inclusion:
 
-- **Accuracy Mode** — everyone gets equal time and points reward accuracy, not speed. The best default when the goal is learning rather than a game-show race.
+- **Accuracy Mode** — everyone gets equal time and points reward accuracy, not speed. A good choice when the goal is learning rather than a game-show race: it removes the documented speed-over-accuracy pressure, though its own effect on learning outcomes hasn't been tested in a controlled study.
 - **Don't rely on colour alone.** Kahoot pairs each answer with a shape as well as a colour, which helps colour-blind and low-vision players — keep answers distinguishable by content, not colour.
 - **Read Aloud, high-contrast mode, and extended/adjustable time** are built-in accommodations worth offering for mixed-ability groups.
 

@@ -95,7 +95,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution requirements and [SECURI
 ## Research basis
 
 The content-design rules are grounded in assessment science and learning research, not just
-convention. Key evidence (full citations in
+convention. Key evidence (citations in
 [references/research-basis.md](references/research-basis.md)):
 
 - **Option quality beats quantity.** Three good options are psychometrically optimal across ~80
